@@ -36,6 +36,11 @@ func main() {
 	commands := commands{commandsMap: make(map[string]func(*state, command) error)}
 	commands.register("login", handlerLogin)
 	commands.register("register", handlerRegister)
+	commands.register("reset", handlerReset)
+	commands.register("users", handlerGetUsers)
+	commands.register("agg", handlerAgg)
+	commands.register("addfeed", handlerAddFeed)
+	commands.register("feeds", handlerFeeds)
 
 	if len(os.Args) < 2 {
 		fmt.Println("No command provided")
@@ -47,5 +52,6 @@ func main() {
 	err = commands.run(programState, cmd)
 	if err != nil {
 		fmt.Printf("Error executing command: %v\n", err)
+		os.Exit(1)
 	}
 }
